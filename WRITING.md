@@ -22,7 +22,7 @@ What the converter does, and why:
 
 Math inside table cells works with inline `\\( … \\)`.
 
-**The published page is stricter than the preview.** Inline math with no command and no operator (`$T$`, `$O(n)$`, `$4.17$`) shows as raw `$T$` on the live post even though the preview renders it. The converter prefixes such math with an empty `\mathit{}`, which is invisible and makes it render. Always check the **live** post after publishing.
+**The published page is stricter than the preview.** Inline math with no command and no operator (`$T$`, `$O(n)$`, `$4.17$`) shows as raw `$T$` on the live post even though the preview renders it. The converter wraps the first character in `\mathit{}` (`\mathit{T}`, `\mathit{O}(n)`), which looks identical and makes it render. Always check the **live** post after publishing.
 
 Editing in Hashnode's Rich mode rewrites the Markdown (e.g. `## 1.` becomes `## 1\.`). It's harmless, but make text edits in Markdown mode where possible.
 

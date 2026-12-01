@@ -36,14 +36,15 @@ def fix_math(tex: str) -> str:
 
 # The *published* page (unlike the preview) leaves "simple" inline math such as
 # \(T\), \(O(n)\) or \(4.17\) as raw "$T$" text. Math that contains a command
-# or an operator renders. Prefixing an empty \mathit{} is invisible and makes
-# it render. Verified on the live post on 2026-12-01.
+# or an operator renders. Wrapping the first character in \mathit{} (\mathit{T},
+# \mathit{O}(n)) looks identical and makes it render. Verified on the live post
+# on 2026-12-01.
 SIMPLE_INLINE = re.compile(r"^[^\\/=+\-^_<>]*$")
 
 
 def fix_inline(tex: str) -> str:
     if SIMPLE_INLINE.match(tex):
-        tex = "\\mathit{}" + tex
+        tex = "\\mathit{" + tex[0] + "}" + tex[1:]
     return fix_math(tex)
 
 
