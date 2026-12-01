@@ -24,5 +24,5 @@ assets/        diagrams and images
 ## Publishing workflow
 
 1. Write the article in `drafts/` and run its simulations in `simulations/`.
-2. Paste the Markdown into Hashnode's editor in raw Markdown mode, then set the series, tags and cover image.
+2. Convert it with `python3 tools/to_hashnode.py drafts/<article>.md` (see [WRITING.md](WRITING.md)), paste the output into Hashnode's editor in raw Markdown mode, then set the series, tags and cover image.
 3. Publish, then move the file to `published/` with the live URL added at the top.
