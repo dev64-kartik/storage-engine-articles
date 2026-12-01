@@ -1,6 +1,6 @@
 <!-- Hashnode draft: https://hashnode.com/draft/6b0ecce5837e335bc0093981 · preview: https://kartikpatel.hashnode.dev/preview/6b0ecce5837e335bc0093981 -->
 ---
-title: "Why LSM Trees Exist: The Disk Physics Behind Every Write-Heavy Database"
+title: "Why LSM Trees Exist: The Disk Math Behind Every Write-Heavy Database"
 subtitle: "Deriving the log-structured merge tree from one constraint: small random writes are expensive."
 slug: why-lsm-trees-exist
 tags: databases, system-design, distributed-systems, backend, data-structures
