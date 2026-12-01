@@ -1,4 +1,4 @@
-<!-- Hashnode draft: https://hashnode.com/draft/6b0ecce5837e335bc0093981 · preview: https://kartikpatel.hashnode.dev/preview/6b0ecce5837e335bc0093981 -->
+<!-- Published 2026-12-01: https://kartikpatel.hashnode.dev/why-lsm-trees-exist (series: LSM Trees from First Principles) -->
 ---
 title: "Why LSM Trees Exist: The Disk Math Behind Every Write-Heavy Database"
 subtitle: "Deriving the log-structured merge tree from one constraint: small random writes are expensive."

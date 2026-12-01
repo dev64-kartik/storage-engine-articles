@@ -8,7 +8,7 @@ Every article works out a design from physical constraints (disk I/O, memory, th
 
 | # | Series | Status |
 |---|---|---|
-| 1 | LSM trees from first principles | article 1 in review |
+| 1 | [LSM Trees from First Principles](https://kartikpatel.hashnode.dev/series/lsm-trees) | 1 published |
 | 2 | Inside a B+tree storage engine | planned |
 | 3 | Data structures behind storage engines (Bloom filters, skip lists) | planned |
 

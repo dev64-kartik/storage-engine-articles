@@ -34,6 +34,19 @@ def fix_math(tex: str) -> str:
     return ESCAPE.sub(lambda m: "\\\\" + ("\\\\" if m.group(1) == "\\" else m.group(1)), tex)
 
 
+# The *published* page (unlike the preview) leaves "simple" inline math such as
+# \(T\), \(O(n)\) or \(4.17\) as raw "$T$" text. Math that contains a command
+# or an operator renders. Prefixing an empty \mathit{} is invisible and makes
+# it render. Verified on the live post on 2026-12-01.
+SIMPLE_INLINE = re.compile(r"^[^\\/=+\-^_<>]*$")
+
+
+def fix_inline(tex: str) -> str:
+    if SIMPLE_INLINE.match(tex):
+        tex = "\\mathit{}" + tex
+    return fix_math(tex)
+
+
 def convert_text(text: str) -> str:
     """Convert a chunk of prose (no fenced code) — display and inline math."""
     # Protect inline code spans.
@@ -51,7 +64,7 @@ def convert_text(text: str) -> str:
     # Inline math: $ ... $ (single line, not $$).
     text = re.sub(
         r"(?<![\$\\])\$(?!\$)([^\$\n]+?)(?<!\\)\$(?!\$)",
-        lambda m: "\\\\(" + fix_math(m.group(1)) + "\\\\)",
+        lambda m: "\\\\(" + fix_inline(m.group(1)) + "\\\\)",
         text,
     )
 
