@@ -230,7 +230,7 @@ Same workload, 2 million random inserts of 200 bytes:
 
 Notice something surprising. **The LSM tree still rewrites every byte 15 times.** It is not "write once". What it does is turn ~2 million small random I/Os into ~6,000 large sequential ones.
 
-That's the core trade, and it's worth saying out loud in an interview:
+That's the core trade:
 
 > **An LSM tree writes more bytes than you'd think, but in far fewer, far larger I/Os. A B+tree writes each update in place, but each one is a small random I/O on a full page.**
 
@@ -279,9 +279,7 @@ We optimised the write path. The costs moved somewhere else.
 
 ---
 
-## The 30-second version
-
-If someone asks you "why do LSM trees exist?" in an interview:
+## The short version
 
 1. Disks charge per I/O, not per byte. On HDDs that's the arm; on SSDs it's page size, erase blocks and per-I/O overhead. **Small random writes are the most expensive thing you can ask for.**
 2. A B+tree with random keys and a table bigger than RAM pays roughly one random read and one random full-page write per insert: write amplification $\approx (1 - B/S) \cdot P/r$, about **78×** for 200-byte rows on 16 KB pages.
@@ -293,8 +291,6 @@ If someone asks you "why do LSM trees exist?" in an interview:
 ## What's next
 
 This is the first article in the series **LSM trees from first principles**. Next up: **Bloom filters**, and how to work out exactly how many bits per key to spend on each level, which turns out to have a surprisingly elegant answer.
-
-I'm also building a transactional LSM key-value engine in Go (skip-list memtable, SSTables, leveled compaction, MVCC). Everything in this series is what I had to understand to build it.
 
 **Code for this article** (run them yourself):
 - [`write_cost_sim.py`](https://github.com/dev64-kartik/storage-engine-articles/blob/main/simulations/01-why-lsm/write_cost_sim.py): B+tree buffer pool vs leveled LSM, same workload
