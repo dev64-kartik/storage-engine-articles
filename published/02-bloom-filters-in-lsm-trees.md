@@ -1,3 +1,4 @@
+<!-- Published 2026-12-02: https://kartikpatel.hashnode.dev/bloom-filters-in-lsm-trees (series: LSM Trees from First Principles) -->
 ---
 title: "Bloom Filters in LSM Trees: How Databases Make \"Not Found\" Cheap"
 subtitle: "A few bits per key turn eight disk reads into almost none. Then a smarter split of the same memory cuts the waste by another 3x."
